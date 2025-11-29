@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@mrttsbb - Instagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .profile-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+        
+        .username {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .bio {
+            font-size: 16px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 12px;
+        }
+        
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #e1306c;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn-instagram {
+            background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+            color: white;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 5px;
+            margin-top: 20px;
+        }
+        
+        .gallery-item {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .highlight {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .highlight-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stories {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+        
+        .story {
+            width: 80px;
+            text-align: center;
+        }
+        
+        .story-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #405de6, #e1306c);
+            margin: 0 auto 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .rate-limit-message {
+            display: none;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- DDoS Koruması Mesajı -->
+        <div id="rateLimitMessage" class="rate-limit-message">
+            <strong>⏳ Çok Fazla İstek Algılandı</strong><br>
+            Güvenlik nedeniyle 8 dakika boyunca engellendiniz.<br>
+            Lütfen daha sonra tekrar deneyin.
+        </div>
+        
+        <!-- Profil Kartı -->
+        <div class="profile-card">
+            <img src="https://via.placeholder.com/120" alt="Profil" class="profile-img">
+            <div class="username">@mrttsbb</div>
+            <div class="bio">🎯 Content Creator • 📸 Photography • 🚀 Digital Passion</div>
+            
+            <!-- İstatistikler -->
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">187</span>
+                    <span class="stat-label">Gönderi</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1.2K</span>
+                    <span class="stat-label">Takipçi</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">356</span>
+                    <span class="stat-label">Takip</span>
+                </div>
+            </div>
+            
+            <!-- Butonlar -->
+            <a href="https://instagram.com/mrttsbb" class="btn btn-instagram">📱 Instagram'da Takip Et</a>
+            <a href="https://instagram.com/mrttsbb" class="btn">📩 Mesaj Gönder</a>
+            
+            <!-- Güvenlik Rozeti -->
+            <div class="security-badge">
+                <span>🛡️</span>
+                <span>DDoS Koruması Aktif</span>
+            </div>
+        </div>
+        
+        <!-- Hikayeler -->
+        <div class="highlight">
+            <div class="highlight-title">Hikayeler</div>
+            <div class="stories">
+                <div class="story">
+                    <div class="story-circle">📸</div>
+                    <div>Foto</div>
+                </div>
+                <div class="story">
+                    <div class="story-circle">🎥</div>
+                    <div>Video</div>
+                </div>
+                <div class="story">
+                    <div class="story-circle">🌍</div>
+                    <div>Gezi</div>
+                </div>
+                <div class="story">
+                    <div class="story-circle">⚡</div>
+                    <div>Günlük</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Galeri -->
+        <div class="highlight">
+            <div class="highlight-title">Son Gönderiler</div>
+            <div class="gallery">
+                <div class="gallery-item">📷</div>
+                <div class="gallery-item">🌅</div>
+                <div class="gallery-item">🎭</div>
+                <div class="gallery-item">🚀</div>
+                <div class="gallery-item">💻</div>
+                <div class="gallery-item">⭐</div>
+            </div>
+        </div>
+        
+        <!-- Öne Çıkanlar -->
+        <div class="highlight">
+            <div class="highlight-title">Öne Çıkanlar</div>
+            <div class="stories">
+                <div class="story">
+                    <div class="story-circle">❤️</div>
+                    <div>Beğenilenler</div>
+                </div>
+                <div class="story">
+                    <div class="story-circle">🏆</div>
+                    <div>Başarılar</div>
+                </div>
+                <div class="story">
+                    <div class="story-circle">📚</div>
+                    <div>İlham</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DDoS Koruması
+        class DDoSProtection {
+            constructor() {
+                this.requestLimit = 30; // 30 istek limiti
+                this.timeWindow = 30000; // 30 saniye (30.000 ms)
+                this.banDuration = 480000; // 8 dakika (480.000 ms)
+                this.requestLog = new Map(); // IP -> {count, firstRequest, bannedUntil}
+                
+                // Sayfa yüklendiğinde kontrol et
+                this.checkRateLimit();
+                
+                // Sayfa kapatılırken temizlik yap
+                window.addEventListener('beforeunload', () => {
+                    this.cleanup();
+                });
+            }
+            
+            // Kullanıcı IP'sini al (basit bir yöntem)
+            getUserIdentifier() {
+                // Gerçek uygulamada sunucu tarafında IP kontrolü yapılmalı
+                // Bu örnekte localStorage kullanıyoruz
+                let userID = localStorage.getItem('userID');
+                if (!userID) {
+                    userID = 'user_' + Math.random().toString(36).substr(2, 9);
+                    localStorage.setItem('userID', userID);
+                }
+                return userID;
+            }
+            
+            // İstek sayısını kontrol et
+            checkRateLimit() {
+                const userID = this.getUserIdentifier();
+                const now = Date.now();
+                
+                // Kullanıcı kaydını al veya oluştur
+                if (!this.requestLog.has(userID)) {
+                    this.requestLog.set(userID, {
+                        count: 1,
+                        firstRequest: now,
+                        bannedUntil: null
+                    });
+                    return true;
+                }
+                
+                const userData = this.requestLog.get(userID);
+                
+                // Ban kontrolü
+                if (userData.bannedUntil && now < userData.bannedUntil) {
+                    this.showRateLimitMessage(userData.bannedUntil - now);
+                    return false;
+                }
+                
+                // Ban süresi dolmuşsa sıfırla
+                if (userData.bannedUntil && now >= userData.bannedUntil) {
+                    userData.count = 1;
+                    userData.firstRequest = now;
+                    userData.bannedUntil = null;
+                    this.hideRateLimitMessage();
+                }
+                
+                // Zaman penceresi kontrolü
+                if (now - userData.firstRequest > this.timeWindow) {
+                    // Zaman penceresi dolmuş, sıfırla
+                    userData.count = 1;
+                    userData.firstRequest = now;
+                } else {
+                    // İstek sayısını artır
+                    userData.count++;
+                    
+                    // Limit aşıldı mı?
+                    if (userData.count > this.requestLimit) {
+                        userData.bannedUntil = now + this.banDuration;
+                        this.showRateLimitMessage(this.banDuration);
+                        return false;
+                    }
+                }
+                
+                this.requestLog.set(userID, userData);
+                return true;
+            }
+            
+            // Rate limit mesajını göster
+            showRateLimitMessage(remainingTime) {
+                const messageElement = document.getElementById('rateLimitMessage');
+                const minutes = Math.ceil(remainingTime / 60000);
+                messageElement.innerHTML = `
+                    <strong>⏳ Çok Fazla İstek Algılandı</strong><br>
+                    Güvenlik nedeniyle ${minutes} dakika boyunca engellendiniz.<br>
+                    Lütfen daha sonra tekrar deneyin.
+                `;
+                messageElement.style.display = 'block';
+                
+                // Sayfa içeriğini gizle
+                document.querySelector('.profile-card').style.opacity = '0.3';
+                document.querySelectorAll('.highlight').forEach(el => {
+                    el.style.opacity = '0.3';
+                });
+            }
+            
+            // Rate limit mesajını gizle
+            hideRateLimitMessage() {
+                const messageElement = document.getElementById('rateLimitMessage');
+                messageElement.style.display = 'none';
+                
+                // Sayfa içeriğini göster
+                document.querySelector('.profile-card').style.opacity = '1';
+                document.querySelectorAll('.highlight').forEach(el => {
+                    el.style.opacity = '1';
+                });
+            }
+            
+            // Eski kayıtları temizle
+            cleanup() {
+                const now = Date.now();
+                for (let [userID, userData] of this.requestLog.entries()) {
+                    // 1 saatten eski kayıtları temizle
+                    if (now - userData.firstRequest > 3600000) {
+                        this.requestLog.delete(userID);
+                    }
+                }
+            }
+        }
+        
+        // DDoS korumasını başlat
+        const ddosProtection = new DDoSProtection();
+        
+        // Sayfa yüklendiğinde ve her tıklamada kontrol et
+        document.addEventListener('click', function() {
+            if (!ddosProtection.checkRateLimit()) {
+                // Eğer rate limit aşıldıysa, tıklamaları engelle
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        });
+        
+        // Linklere tıklandığında kontrol et
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(event) {
+                if (!ddosProtection.checkRateLimit()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            });
+        });
+        
+        // Sayfa her görüntülendiğinde kontrol et (visibility change)
+        document.addEventListener('visibilitychange', function() {
+            if (!document.hidden) {
+                ddosProtection.checkRateLimit();
+            }
+        });
+    </script>
+</body>
+</html>
